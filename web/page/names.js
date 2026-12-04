@@ -16,5 +16,12 @@ export const safeName = (t) => t.replace(/[\\/:*?"<>|\x00-\x1f]+/g, '_').replace
 export const prefixOf = (i) => (i.kind === 'web' ? (val('dfmt') === 'today' ? stamp(Date.now() / 1000, 'date') : '')
   : stamp(i.ts, val('dfmt')));
 
+const cut = (t, n) => Array.from(t).slice(0, n).join('').trim();
+
+// the title in a name: a site that sends a lead (the group or the uploader) gets "<lead> - <title>", unless the title
+// already starts with it (a post without text is named after its uploader)
+export const nameTitle = (i) => (i.lead && !i.title.startsWith(i.lead) ? `${cut(i.lead, 40)} - ${cut(i.title, 40)}`
+  : i.title);
+
 // "<prefix> <title> [<id>]", without the extension
 export const baseName = (prefix, title, id) => safeName(`${prefix} ${title} [${id}]`);

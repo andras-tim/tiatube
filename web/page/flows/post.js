@@ -2,7 +2,7 @@
 import { MSG } from '../../shared/protocol.js';
 import { page, st } from '../state.js';
 import { $, STEP, cardSet, el, label, render, result, segSet, setMeta, show, step, toRun, val, warn, what } from '../ui.js';
-import { PREFIX, baseName, safeName, stamp } from '../names.js';
+import { PREFIX, baseName, nameTitle, safeName, stamp } from '../names.js';
 import { openSink, sinkError } from '../sink.js';
 import { Zip } from '../zip.js';
 import { tagJpeg } from '../jpeg.js';
@@ -38,7 +38,7 @@ export const start = async () => {
   const info = st.info, dfmt = val('dfmt'), w = what(), it = info.items;
   let sink;
   try {
-    sink = await openSink(`${baseName(stamp(info.ts, dfmt), info.title, info.videoId)}.zip`, ZIP_TYPE);
+    sink = await openSink(`${baseName(stamp(info.ts, dfmt), nameTitle(info), info.videoId)}.zip`, ZIP_TYPE);
   } catch (e) {
     warn(sinkError(e));
     return;
@@ -99,7 +99,8 @@ const addItem = async (m) => {
   }
   const nn = String(m.index).padStart(Math.max(2, String(m.of).length), '0');
   // the title is cut so the name stays well under the 255 byte limit of the file systems
-  const name = `${safeName(`${stamp(m.ts, st.opts.dfmt)} ${info.title.slice(0, 60)} ${nn} [${m.id}]`)}.${ext}`;
+  const title = info.lead ? nameTitle(info) : info.title.slice(0, 60);
+  const name = `${safeName(`${stamp(m.ts, st.opts.dfmt)} ${title} ${nn} [${m.id}]`)}.${ext}`;
   await st.zip.add(name, data, m.ts);
   st.post.done++;
   st.post.bytes += data.length;
