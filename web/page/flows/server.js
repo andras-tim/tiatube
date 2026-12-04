@@ -4,7 +4,7 @@
 import { MSG } from '../../shared/protocol.js';
 import { page, st } from '../state.js';
 import { $, STEP, download, downloaded, el, label, render, result, sample, step, toRun, val, warn, what } from '../ui.js';
-import { PREFIX, baseName, safeName, stamp } from '../names.js';
+import { PREFIX, baseName, nameTitle, safeName, stamp } from '../names.js';
 import { PARTS } from '../parts.js';
 import { fail, saved } from '../run.js';
 import { openSink, sinkError } from '../sink.js';
@@ -182,7 +182,7 @@ const startOne = async (item) => {
   render();
   let r;
   try {
-    r = await runJob(item, opts, baseName(stamp(item.ts, dfmt), item.title, item.videoId),
+    r = await runJob(item, opts, baseName(stamp(item.ts, dfmt), nameTitle(item), item.videoId),
       (key, state, sub) => step(key, state, sub ? { sub } : {}));
   } catch (e) {
     fail(e);

@@ -6,6 +6,12 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## [Unreleased][unreleased]
 
 
+## [3.2.0] - 2026-12-04
+### Changed
+- A Facebook file name leads with the group of a group's post, else the uploader: "<group> - <first line of the
+  post>", both cut to 40 characters; a post or photo without text keeps "<uploader> képe" (bookmarklet 5)
+
+
 ## [3.1.2] - 2026-11-25
 ### Fixed
 - A Facebook photo clicked in a feed saved the post behind it, with that post's text; it saves the clicked photo's own
@@ -108,7 +114,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - Getting thumbnail for ID3 album art
 - Session based download cache
 
-[unreleased]: https://github.com/andras-tim/tiatube/compare/v3.1.2...HEAD
+[unreleased]: https://github.com/andras-tim/tiatube/compare/v3.2.0...HEAD
+[3.2.0]: https://github.com/andras-tim/tiatube/compare/v3.1.2...v3.2.0
 [3.1.2]: https://github.com/andras-tim/tiatube/compare/v3.1.1...v3.1.2
 [3.1.1]: https://github.com/andras-tim/tiatube/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/andras-tim/tiatube/compare/v3.0.1...v3.1.0

@@ -42,11 +42,13 @@ export class TiaFace extends TiaWeb {
     const { video, post } = this.media;
     if (post) {
       const it = this.items;
-      return { kind: 'post', multi: true, videoId: post.id, title: post.title, url: post.url, author: post.author, ts: post.ts,
-        text: post.text, items: it ? { photo: it.filter((x) => x.kind === 'photo').length,
+      // the name leads with the group, else the uploader
+      return { kind: 'post', multi: true, videoId: post.id, title: post.title, lead: post.group || post.author,
+        url: post.url, author: post.author, ts: post.ts, text: post.text,
+        items: it ? { photo: it.filter((x) => x.kind === 'photo').length,
           video: it.filter((x) => x.kind === 'video').length } : null };
     }
-    return { videoId: video.id, title: video.title, url: video.url, author: video.author, ts: video.ts,
+    return { videoId: video.id, title: video.title, lead: video.author, url: video.url, author: video.author, ts: video.ts,
       duration: video.dur, thumbs: video.thumb ? [video.thumb] : [], levels: [...new Set(this.videoReps().map(levelOf))] };
   }
 
@@ -252,11 +254,13 @@ function findPost() {
 // the post from a page's JSON; without an id, the first post with attachments
 function readPost(doc, want, fbid) {
   let id = want;
-  const r = { id, found: false, text: '', caption: '', ts: 0, author: '', url: '' }, stories = new Set();
+  const r = { id, found: false, text: '', caption: '', ts: 0, author: '', group: '', url: '' }, stories = new Set();
   const take = (o) => {
     if (!r.text && o.message?.text) r.text = o.message.text;
     if (!r.ts && o.creation_time) r.ts = o.creation_time;
     if (!r.author && o.actors?.[0]?.name) r.author = o.actors[0].name;
+    // a group's post is posted to the group
+    if (!r.group && o.to?.__typename === 'Group' && o.to.name) r.group = o.to.name;
   };
   const hit = (o) => {
     if (!o.post_id || (id && o.post_id !== id)) return;
@@ -299,7 +303,7 @@ async function loadPost(post) {
   const merge = (r) => {
     if (!r.found) return;
     post.found = true;
-    for (const k of ['text', 'caption', 'ts', 'author']) post[k] = post[k] || r[k];
+    for (const k of ['text', 'caption', 'ts', 'author', 'group']) post[k] = post[k] || r[k];
     if (r.url) post.url = r.url;
   };
   let doc = document;

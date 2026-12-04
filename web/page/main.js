@@ -4,7 +4,7 @@ import { gist, siteItems } from '../shared/about.js';
 import { page, st } from './state.js';
 import { $, cardSet, el, mmss, pick, render, sample, segSet, setMeta, show, val, warn, what } from './ui.js';
 import { advice, installLink } from './advice.js';
-import { prefixOf, safeName, stamp } from './names.js';
+import { nameTitle, prefixOf, safeName, stamp } from './names.js';
 import { PARTS } from './parts.js';
 import { dropJob, fail } from './run.js';
 import * as server from './flows/server.js';
@@ -31,7 +31,7 @@ const preview = () => {
   const pre = list ? stamp(Date.now() / 1000, val('dfmt') === 'none' ? 'none' : 'date') : prefixOf(i);
   const id = list ? i.playlist.id : i.kind === 'web' ? i.host : i.videoId;
   // the name as the flows make it (see baseName), with its parts marked
-  const parts = [el('span', 'pre', pre), ' ', `${safeName(list ? i.playlist.title : i.title)} `, el('span', 'id', `[${id}]`),
+  const parts = [el('span', 'pre', pre), ' ', `${safeName(list ? i.playlist.title : nameTitle(i))} `, el('span', 'id', `[${id}]`),
     el('span', 'ext', list ? '.zip' : ext)];
   $('fname').replaceChildren(...(pre ? parts : parts.slice(2)));
 };
