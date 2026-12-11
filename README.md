@@ -8,12 +8,13 @@ Save videos, music and photos from the page you are watching, in Hungarian.
 
 ![The install page](screenshots/install.jpg)
 
-Version 3 is a rewrite. The old, server-side version ([v2.1.0](https://github.com/andras-tim/tiatube/tree/v2.1.0))
-no longer works, because the video sites block downloads from servers; its page is the blurred background above.
+Since version 3 (2026) tiaTube is a rewrite. The old, server-side version
+([v2.1.0](https://github.com/andras-tim/tiatube/tree/v2.1.0)) no longer works, because the video sites block downloads
+from servers; its page is the blurred background above.
 
 ## How it works
 
-Version 3 lets the user's own browser do as much of the work as possible:
+tiaTube lets the user's own browser do as much of the work as possible:
 
 - a **bookmarklet** runs on the video page, finds the media and passes it to the tiaTube window;
 - the **tiaTube window** asks what to save, shows the progress and saves the result;
@@ -57,6 +58,20 @@ asks for the new bookmarklet when the old one is outdated.
 | `TIATUBE_JOB_TTL` | `6h` | how long a finished file is kept |
 | `TIATUBE_IDLE_TIMEOUT` | `10m` | a job whose window is gone is dropped after this |
 | `TIATUBE_REMUX_PARALLEL` | `2` | muxing jobs at a time; transcoding (MP3) runs one at a time |
+
+## Versions
+
+The user sees one short version, `v<YY>.<N>`: the year and the count of that year's bookmarklets from 0, e.g. v26.6.
+The install page shows it, and a bookmarklet is named after the release it came with ("tiaTube v26.6"), so the
+bookmarks bar tells the old one from the new one. The tags are `v<YY>.<N>.<patch>`:
+
+| release | example | shown |
+|---|---|---|
+| a new bookmarklet: the user drags the button again | v27.1.0 after v27.0.x | v27.1 |
+| only the server changes: nothing to do for the user | v27.0.1 after v27.0.0 | v27.0 |
+| the first release of a year | v27.0.0 after v26.6.x | v27.0 |
+
+Until 3.2.0 the versions followed Semantic Versioning; the bookmarklets of 3.x are named by their numbers (v1-v5).
 
 ## Development
 

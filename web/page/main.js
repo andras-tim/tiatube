@@ -1,4 +1,5 @@
 // The tiaTube window: opened by the bookmarklet on a video page, it asks what to save, then runs one of the flows.
+import { BOOKMARKLET_NAMES } from '../shared/bookmarklets.js';
 import { BOOKMARKLET, MSG, PROTOCOL } from '../shared/protocol.js';
 import { gist, siteItems } from '../shared/about.js';
 import { page, st } from './state.js';
@@ -243,13 +244,13 @@ const showUpdate = (age) => {
   $('update').replaceChildren(...(age === 'old'
     ? ['Ez a könyvjelző elavult, a tiaTube már nem működik vele. Töröld, és hozd létre újra a gomb felhúzásával ',
       installLink('a tiaTube oldalán'), '.']
-    : [`Van újabb tiaTube könyvjelző (v${BOOKMARKLET}). `, installLink('Frissíts'),
+    : [`Van újabb tiaTube könyvjelző (${BOOKMARKLET_NAMES[BOOKMARKLET]}). `, installLink('Frissíts'),
       ': töröld a régit, és hozd létre újra a gomb felhúzásával.']));
   $('update').hidden = false;
 };
-// the number of the bookmarklet always shows, so the user knows which one of the bookmarks bar is the latest
-const showNumber = (age) => {
-  const name = number ? `tiaTube v${number}` : 'régi tiaTube';
+// the name of the bookmarklet always shows, so the user knows which one of the bookmarks bar is the latest
+const showName = (age) => {
+  const name = BOOKMARKLET_NAMES[number] ? `tiaTube ${BOOKMARKLET_NAMES[number]}` : 'régi tiaTube';
   $('bm').textContent = `Könyvjelző: ${name}, ${age ? 'elavult' : 'a legfrissebb'}`;
   $('bm').hidden = false;
 };
@@ -265,7 +266,7 @@ const age = window.opener ? bookmarkletAge() : null;
 st.age = age;
 if (age) showUpdate(age);
 // also on a page without a video: a click there tells whether this bookmarklet is the latest one
-if (window.opener) showNumber(age);
+if (window.opener) showName(age);
 if (age === 'old') {
   $('title').textContent = 'A tiaTube könyvjelződ elavult';
 } else if (!window.opener || params.get('k') === 'info') {
