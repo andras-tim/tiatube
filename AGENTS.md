@@ -2,8 +2,8 @@
 
 ## Repo overview
 
-tiaTube saves videos, music and photos from the page the user is watching. Version 3 (in progress on `devel`) lets the
-user's browser do as much of the work as possible: a bookmarklet finds the media, the tiaTube window saves it, and a
+tiaTube saves videos, music and photos from the page the user is watching. Since version 3 it lets the user's
+browser do as much of the work as possible: a bookmarklet finds the media, the tiaTube window saves it, and a
 small server muxes and transcodes with ffmpeg only where a browser cannot. The plan with the reasoning:
 `.claude/plans/2026-11-15-client-side-revamp.md`.
 
@@ -44,9 +44,18 @@ The UI is in Hungarian; everything else (code, comments, docs, commit messages) 
 
 - An installed bookmarklet stays as the user dragged it; the window comes fresh from the server. The bookmarklet
   passes its number (`BOOKMARKLET`) and `PROTOCOL` (`web/shared/protocol.js`) to the window: an older number gets a
-  note to update, another protocol is refused. The install page names the button `tiaTube v<number>`.
-- Raise `BOOKMARKLET` with every change of the bookmarklet's build, then add its `<number> <build>` line to
-  `web/bookmarklet/builds.txt`; `make check-bookmarklet` (part of `make ci`) fails until then.
+  note to update, another protocol is refused.
+- The user sees one version, short for the UI: `v<YY>.<N>`, the year and the count of the year's bookmarklets from 0
+  (after v26.6 the first release of 2027 is v27.0, its next bookmarklet v27.1). The tag is `v<YY>.<N>.<patch>`, the
+  install page shows `v<YY>.<N>`, and a new bookmarklet is named after the release it comes with
+  (`web/shared/bookmarklets.js`). The install page names the button `tiaTube <name>`, the browser names the bookmark
+  after it, so the bookmarks bar tells the old one from the new one. Numbers 1-5 (3.x releases) keep their numbers as
+  names (`v5`): the users' bookmarks are titled so.
+- A changed bookmarklet raises N (`27.1.0`); a release that changes no client code, so the user updates nothing,
+  raises only the patch (`27.0.1`). The latest bookmarklet's name is thus the install page's version. Raise
+  `BOOKMARKLET` (it only grows, also over a new year), add its name for the coming release to
+  `web/shared/bookmarklets.js`, then add its `<number> <build>` line to `web/bookmarklet/builds.txt`;
+  `make check-bookmarklet` (part of `make ci`) fails until then.
 - A check of a failure belongs in the window, which every bookmarklet gets fresh; the bookmarklet only checks what the
   window cannot see (a failure before the window opens, a window it cannot answer).
 - Raise `PROTOCOL` when an installed bookmarklet can no longer work with the window or the server (a changed message,
@@ -96,8 +105,9 @@ push.
 See the `commit-messages` skill: `<area>: Subject`, brief bullet-list bodies, referencing the patch a fix regresses.
 No `Co-Authored-By` or similar trailers. Commits and tags are signed (`commit.gpgsign`, `tag.gpgSign`).
 
-`devel` is the working branch of version 3; `master` holds the releases. A release is an annotated tag with a bullet
-changelog in its message and a GitHub release taken from it, only when the owner asks.
+`devel` is the working branch; `master` holds the releases. A release is an annotated tag `v<YY>.<N>.<patch>` (see
+Bookmarklet versions) with a bullet changelog in its message and a GitHub release taken from it, only when the owner
+asks.
 
 ## Docs
 

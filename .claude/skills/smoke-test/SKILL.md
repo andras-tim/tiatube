@@ -68,8 +68,8 @@ No video ids or pages of real people in this repository: pick them at run time.
 | # | case | expected |
 |---|---|---|
 | **Bookmarklet and window** | | |
-| 1 | install page | button "tiaTube v<number>", the line about the older bookmarks, a click on the button warns |
-| 2 | current bookmarklet on a video | the title arrives; "Könyvjelző: tiaTube v<n>, a legfrissebb"; no warning after 10 s |
+| 1 | install page | button "tiaTube <name>" (the current one of `web/shared/bookmarklets.js`), the line about the older bookmarks, a click on the button warns |
+| 2 | current bookmarklet on a video | the title arrives; "Könyvjelző: tiaTube <name>, a legfrissebb"; no warning after 10 s |
 | 3 | current bookmarklet on a page without a video | the info view with the number |
 | 4 | old bookmarklet (`window?s=tube&v=<hash>&p=1`, no answer) | "régi tiaTube, elavult", the update note; after 10 s "A videó oldala nem válaszol" with links to the install page |
 | 5 | the bookmarklet cannot hear the window | after 10 s the page's box with a link; the window: "nem válaszol", reload advice |

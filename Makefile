@@ -1,7 +1,7 @@
 # The one interface for building, testing and running tiaTube, locally and in CI. Everything runs in Docker.
 
 IMAGE ?= tiatube:dev
-# the release the install page shows: major.minor of the last tag (v3.0.0 -> v3.0)
+# the release the install page shows: v<YY>.<N> of the last tag (v26.6.0 -> v26.6)
 VERSION ?= $(or $(shell git describe --tags --abbrev=0 2>/dev/null | cut -d. -f1,2),dev)
 PORT ?= 8765
 DOCKER_BUILD = DOCKER_BUILDKIT=1 docker build
@@ -25,9 +25,14 @@ web:
 	$(DOCKER_BUILD) --target web-out --output type=local,dest=dist/web .
 
 ## check-bookmarklet: fails when the bookmarklet's build changed without a new number (BOOKMARKLET in
-## web/shared/protocol.js): the last line of web/bookmarklet/builds.txt must be the number and the build
+## web/shared/protocol.js): the last line of web/bookmarklet/builds.txt must be the number and the build, and
+## web/shared/bookmarklets.js must name the number
 check-bookmarklet: web
 	@n=$$(sed -n 's/^export const BOOKMARKLET = \([0-9][0-9]*\);$$/\1/p' web/shared/protocol.js); \
+	if ! grep -q "^export const BOOKMARKLET_NAMES = .*[{ ]$$n: 'v[0-9.]*'" web/shared/bookmarklets.js; then \
+	  echo "check-bookmarklet: web/shared/bookmarklets.js has no name for $$n: add $$n: 'v<YY>.<N>' of its release"; \
+	  exit 1; \
+	fi; \
 	b=$$(sha256sum dist/web/bookmarklet.js | cut -c1-8); \
 	last=$$(tail -n 1 web/bookmarklet/builds.txt); \
 	if [ "$$last" != "$$n $$b" ] || [ "$$(grep -c "^$$n " web/bookmarklet/builds.txt)" != 1 ]; then \

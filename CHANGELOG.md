@@ -1,6 +1,7 @@
 # Change Log
 All notable changes to this project will be documented in this file.
-This project adheres to [Semantic Versioning](http://semver.org/).
+Versions since 26.6.0 are `<YY>.<N>.<patch>`: the year, the count of the year's bookmarklets from 0, and a release
+without a new bookmarklet; until 3.2.0 [Semantic Versioning](http://semver.org/).
 
 
 ## [Unreleased][unreleased]

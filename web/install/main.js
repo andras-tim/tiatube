@@ -1,5 +1,6 @@
 // The install page: a greeting, the main idea and the arrow to the bookmarks bar.
 import { gist } from '../shared/about.js';
+import { BOOKMARKLET_NAMES } from '../shared/bookmarklets.js';
 import { BOOKMARKLET } from '../shared/protocol.js';
 
 const $ = (id) => document.getElementById(id);
@@ -12,8 +13,8 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) $('bar-keys').textContent = 'Cmd
 
 document.querySelector('.how').after(gist());
 
-// the bookmark gets the button's name: its number tells the latest one in the bookmarks bar
-document.querySelector('.bm').textContent = `tiaTube v${BOOKMARKLET}`;
+// the bookmark gets the button's name: it tells the latest one in the bookmarks bar
+document.querySelector('.bm').textContent = `tiaTube ${BOOKMARKLET_NAMES[BOOKMARKLET]}`;
 
 // a click instead of a drag: the bookmarklet only works from the bookmarks bar
 document.querySelector('.bm').addEventListener('click', (ev) => {
