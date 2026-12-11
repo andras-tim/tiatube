@@ -7,6 +7,13 @@ without a new bookmarklet; until 3.2.0 [Semantic Versioning](http://semver.org/)
 ## [Unreleased][unreleased]
 
 
+## [26.6.0] - 2026-12-11
+### Changed
+- One short version for the user: v<YY>.<N>, the year and the count of the year's bookmarklets; the install page shows
+  it, and the button, so the bookmark, carries the release's name: "tiaTube v26.6" (bookmarklet 6: a v5 bookmarklet
+  gets the note about the newer one)
+
+
 ## [3.2.0] - 2026-12-04
 ### Changed
 - A Facebook file name leads with the group of a group's post, else the uploader: "<group> - <first line of the
@@ -115,7 +122,8 @@ without a new bookmarklet; until 3.2.0 [Semantic Versioning](http://semver.org/)
 - Getting thumbnail for ID3 album art
 - Session based download cache
 
-[unreleased]: https://github.com/andras-tim/tiatube/compare/v3.2.0...HEAD
+[unreleased]: https://github.com/andras-tim/tiatube/compare/v26.6.0...HEAD
+[26.6.0]: https://github.com/andras-tim/tiatube/compare/v3.2.0...v26.6.0
 [3.2.0]: https://github.com/andras-tim/tiatube/compare/v3.1.2...v3.2.0
 [3.1.2]: https://github.com/andras-tim/tiatube/compare/v3.1.1...v3.1.2
 [3.1.1]: https://github.com/andras-tim/tiatube/compare/v3.1.0...v3.1.1
